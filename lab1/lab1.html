@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>lab1.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="лаба1-int-8">Лаба1 (INT 8)</h1>
+<h2 id="некоторые-вопросы-к-защите">Некоторые вопросы к защите</h2>
+<h3 id="что-находится-по-адресу-40h">Что находится по адресу 40h?</h3>
+<p>Область данных BIOS.</p>
+<h3 id="зачем-мы-в-es-заносим-0-что-там-расположено">Зачем мы в ES заносим 0? Что там расположено?</h3>
+<p>По 0 адресу распологается таблица веторов прерываний IDT.</p>
+<h3 id="в-чём-смысл-последовательности-вызовов-1ch---sub_1---eoi">В чём смысл последовательности вызовов 1Ch - sub_1 - EOI</h3>
+<p>Смысл в том, что так как у нас приоритет у INT 8h высокий и оно вызывается очень часто (18.2 в секунду) нам важно, чтобы флаги не наложились друг на друга (т.е. чтобы не вызывался один iret во время работы второго).</p>
+<p><code>ps гпт говорит это херня ниже предложен другой вариант, но лучше сначала говорить оригинальный ответ</code></p>
+<p>Сначала обработчик INT 8h вызывает INT 1Ch, чтобы выполнить пользовательский обработчик таймера. Затем вызывается sub_1, которая занимается управлением состоянием прерываний. После этого контроллеру прерываний посылается команда EOI (End Of Interrupt), сообщающая, что обработка текущего таймерного прерывания завершена.</p>
+<h3 id="для-чего-сбрасывается-контроллер-прервывания">Для чего сбрасывается контроллер прервывания?</h3>
+<p>Чтобы позволить прерываниям меньшего приоритета обрабатываться.</p>
+<h3 id="как-по-научному-называются-4-push-в-конце-прерывания">Как по научному называются 4 push в конце прерывания?</h3>
+<p>Сохранение аппаратного контекста.</p>
+<h3 id="как-получили-адрес-обработчика-прерывания">Как получили адрес обработчика прерывания?</h3>
+<p>Таблица векторов прерываний (IDT) в DOS расположена по нулевому адресу. Зная номер прерывания, можно получить смещение в этой таблице, по которому расположен дальний (far) адрес обработчика прерывания. Размер дальнего адреса - 4 байта (2 на сегмент и 2 на смещение). Например, для 8 прерывания смещение = 8 * 4 = 32. Надо иметь в виду, что в x86 используется обратный порядок записи байтов (little endian), поэтому если таблица векторов прерываний получена в виде массива байтов, то для получения шестнадцатеричного адреса необходимо перевернуть расположенные по найденному смещению 4 байта.</p>
+<h3 id="как-называется-такое-действие-в-системе-как-отключение-моторчика-дисковода">Как называется такое действие в системе как отключение моторчика дисковода?</h3>
+<p>Отложенное действие, диску требуется время, приводит к временным затратам.</p>
+<ol start="2">
+<li>Почему отключение возложено на таймер?</li>
+</ol>
+<p>потому что циклы чтение записи могут быть последовательными и остановка моторчика дисковода после конца каждой операции (а, следовательно, и снова разгон) приведет к непроизводительным затратам времени</p>
+<h3 id="как-получить-реальное-время-если-известен-адрес-по-которому-хранится-число-тиков-с-момента-старта-системы">Как получить реальное время, если известен адрес, по которому хранится число тиков с момента старта системы?</h3>
+<p>Поделить число тиков на 18.2 - получим время в миллисекундах. (делим на 1000 получаем секунды, делим на 60 получаем минуты).</p>
+<p><code>скорее всего ошибка мы вроде в секундах получим время</code></p>
+<h3 id="как-называется-команда-call-dword-ptr-es70h">Как называется команда call dword ptr es:[70h]</h3>
+<p>Косвенный вызов.</p>
+<h3 id="что-находится-внутри-обработчика-прерывания-1ch">Что находится внутри обработчика прерывания 1Ch?</h3>
+<p>Это заглушка, внутри просто iret. <code>ps по идеи программа может заменить iret на собственный обработчик прерывания</code></p>
+<h3 id="почему-в-коде-декремента-счетчика-задержки-отключения-моторчика-дисковода-нет-проверки-что-в-счетчике-0">Почему в коде декремента счетчика задержки отключения моторчика дисковода нет проверки, что в счетчике 0?</h3>
+<p>Чтобы не выполнять лишние операции (для быстродействия).</p>
+<h3 id="что-такое-маскируемые-и-не-маскируемые-прерывания">Что такое маскируемые и не маскируемые прерывания?</h3>
+<p>Маскируемые вызываются по маске - соответственно вызов таких прерываний можно запретить. Не маскируемые запретить нельзя, такими могут быть ошибки различные.</p>
+<h3 id="по-какой-шине-передается-маска-маскируемого-прерывания">По какой шине передается маска маскируемого прерывания?</h3>
+<p>По шине данных, так как маска является данным.</p>
+<h3 id="что-значит-каждая-из-колонок-листинга">Что значит каждая из колонок листинга?</h3>
+<p>(слева - направо) адреса (сегмент-смещение!), машинный код, команды ассемблера, комментарии.</p>
+<h3 id="что-за-флаг-if">Что за флаг IF?</h3>
+<p>Interrupt flag - флаг прерывания - 1=разрешено, 0=запрещено.</p>
+<h3 id="зачем-нужно-прерывание-1ch-если-есть-8h">Зачем нужно прерывание 1Ch, если есть 8h?</h3>
+<p>1Ch – программное прерывание, а 8h — аппаратное. Если изменять код аппаратного, оно будет выполняться долго, а так как в doc у int8h самый высокий приоритет, то все процессорное время будет занято выполнением кода int8h.</p>
+<h3 id="что-это-за-адрес---00400314h-">Что это за адрес - 0040:0314h ?</h3>
+<p>Область данных биос, там содержится копия флагов.</p>
+<h3 id="что-делает-префиксная-команда-lock">Что делает префиксная команда lock?</h3>
+<p>Указывает на то, что следующее за ней команда должна выполняться, как неделимая. Прервать выполнение след за lock команды нельзя. Технически это осуществляется блокировкой локальной шины памяти. На время выполнения команды блокируется локальная шина памяти.</p>
+<h3 id="почему-lock-перед-and">Почему lock перед and?</h3>
+<p>Связано с особенностью работы and, операция объёмная и требует много времени.</p>
+<h3 id="что-запрещает-подпрограмма-перед-сбросом-контроллера-прерывания-если-учесть-что-int-8h-выполняется-на-самом-высоком-уровне-привилегий">Что запрещает подпрограмма перед сбросом контроллера прерывания, если учесть, что int 8h выполняется на самом высоком уровне привилегий?</h3>
+<p>Запрещает вызов самого прерывания int 8h</p>
+<h3 id="как-доказать-по-коду-что-обработчик-прерывания-8-действительно-считает-реальное-время">как доказать по коду, что обработчик прерывания 8 действительно считает реальное время?</h3>
+<p>взять значение старшего и младшего слова счетчика реального времени, получить значение тиков как
+тики = (старшее &lt;&lt; 16) + младшее
+перевести в десятичную
+поделить на 18.2, получить кол-во секунд с начала суток
+поделить на 60, получить кол-во минут с начала суток
+поделить на 60, получить кол-во часов с начала суток
+от кол-ва минут взять % 60
+получить время, во время которого был взят листинг</p>
+<h3 id="вопрос-с-двумя-частями-что-делает-lock-и-зачем-он-здесь-нужен">Вопрос с двумя частями, что делает lock и зачем он здесь нужен.</h3>
+<p><em>показывает на строчку с lock в сабрутине</em></p>
+<p>lock делает следующую команду</p>
+<p>А нужна она там, просто потому что это установка критически важного флага</p>
+<h3 id="почему-перед-косвенным-вызовом-1ch-надо-сохранять-регистр-flags">почему перед косвенным вызовом 1Ch надо сохранять регистр FLAGS</h3>
+<p>iret восстанавливает регистр флагов
+iret выполняет переход на адрес возврата из стека</p>
+<p>Тут ещё важно добавить, что произойдет ошибка, если этого не сделать. &quot;Ошибка&quot; - ключевое слово</p>
+<p><code>P. S. Адрес возврата — обязательное словосочетание. CS:IP — бан</code></p>
+<h3 id="почему-сегмент-разделяемой-памяти-создается-в-системной-области-данных">почему сегмент разделяемой памяти создается в системной области данных</h3>
+<p>потому что процессы имеют защищенное адресное пространство и поэтому сегмент разделяемой памяти должен находиться в адресном пространстве ядра</p>
+<p>потому что процессы могут общаться с ядром, но не напрямую между собой</p>
+<h3 id="за-счёт-чего-реализуется-неделимость-операции-в-lock">За счёт чего реализуется неделимость операции в LOCK?</h3>
+<p>за счёт блокировки шины памяти (не данных, а именно сука памяти)</p>
+
+</body>
+</html>

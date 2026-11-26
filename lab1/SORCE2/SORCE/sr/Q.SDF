@@ -1,0 +1,63 @@
+
+                  ฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿฿
+                          SOURCER DEFINITION FILE
+                  ÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜÜ
+
+ ฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑ Section 1: CONTROL INFORMATION   ฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑ
+
+Analysis Options = a b c d e f g h i j k l m n o p q r s t u v w x y z
+uP               = 8088
+File format      = LST
+Label type       = Decimal
+Remarks          = All
+Segment display  = Hex
+Target Assembler = NONE
+Code style       = Fragment
+Drive (output)   = Z
+Output filename  = Q.LST
+Passes           = 2
+Xref             = OFF
+
+
+
+ ฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑ Section 2: RANGE DEFINITION      ฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑ
+
+ ออออ Segments ออออออออออออออออออออออออออ
+
+  begin      end      default	   seg	 seg          seg
+ seg:off     off     ds     es	   type	 size         value
+ -------     ----    ----   ----   ----- -----        -----
+020C:0746    0800    020C   020C   auto	 use16       ; 020C
+
+ ฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑ Section 3: REFERENCE DEFINITIONS ฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑฑ
+
+ ออออ Subroutines อออออออออออออออออออออออ
+  seg:off    type & options	labels & comments
+  -------    --------------	----------------------------------------------
+020C:07B9    sub			       ; sub_1
+
+ ออออ Locations อออออออออออออออออออออออออ
+  seg:off    type & options	labels & comments
+  -------    --------------	----------------------------------------------
+020C:0760    loc			       ; loc_1
+020C:077C    loc			       ; loc_2
+020C:078E    loc			       ; loc_3
+020C:07A3    loc			       ; loc_4
+020C:07A5    loc			       ; loc_5
+020C:07D0    loc			       ; loc_6
+020C:07D5    loc			       ; loc_7
+020C:07D8    loc			       ; loc_ret_8
+020C:07F8    loc			       ; loc_9
+020C:07FD    loc			       ; loc_10
+020C:0800    loc			       ; loc_ret_11
+
+ ออออ Data Items ออออออออออออออออออออออออ
+  seg:off    type & options	labels & comments
+  -------    --------------	----------------------------------------------
+020C:003F    db				       ; data_1
+020C:0040    db				       ; data_2
+020C:006C    dw				       ; data_3
+020C:006E    dw				       ; data_4
+020C:0070    dw, r 2			       ; data_5
+020C:0314    dw				       ; data_6
+020C:93E9    dw, r 2			       ; data_7
