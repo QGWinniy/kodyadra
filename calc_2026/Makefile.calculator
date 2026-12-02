@@ -1,0 +1,18 @@
+CC = cc
+CPPFLAGS += -I/usr/include/tirpc
+CFLAGS += -g -pthread
+LDLIBS += -ltirpc -pthread
+
+all: calculator_client calculator_server
+
+calculator_client: calculator_client.o calculator_clnt.o calculator_xdr.o
+calculator_server: calculator_server.o calculator_svc.o calculator_xdr.o
+calculator_client calculator_server:
+	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+
+calculator_client.o calculator_clnt.o calculator_server.o calculator_svc.o calculator_xdr.o: calculator.h
+
+clean:
+	$(RM) *.o calculator_client calculator_server
+
+.PHONY: all clean

@@ -1,0 +1,4 @@
+*.codex
+*.aws
+*.agents
+*.o
